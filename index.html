@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preparação CBMDF</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f97316">
+<style>
+body{font-family:Arial,sans-serif;background:#111827;color:#fff;margin:0;padding:20px}
+.card{background:#1f2937;border-radius:12px;padding:16px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{text-align:center;background:#111827;padding:10px;border-radius:8px}
+.tabs button{margin:4px;padding:8px}
+.tab-content{display:none}.active{display:block}
+.progress,.meter{background:#374151;height:20px;border-radius:20px;overflow:hidden}
+.fill{background:#22c55e;height:100%;width:72%}
+#calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:#111827;padding:8px;border-radius:6px;text-align:center}
+</style>
+</head>
+<body>
+<h1>🔥 Preparação CBMDF</h1>
+
+<div class="card">
+<h2>📊 Dashboard</h2>
+<div class="stats">
+<div class="stat"><h3>72%</h3><small>Progresso</small></div>
+<div class="stat"><h3>18</h3><small>Dias treinados</small></div>
+<div class="stat"><h3>12</h3><small>Dias restantes</small></div>
+</div>
+</div>
+
+<div class="card">
+<h2>📚 Biblioteca</h2>
+<div class="tabs">
+<button onclick="showTab('aph')">APH</button>
+<button onclick="showTab('inc')">Incêndio</button>
+<button onclick="showTab('nos')">Nós</button>
+<button onclick="showTab('ord')">Ordem Unida</button>
+<button onclick="showTab('leg')">Legislação</button>
+</div>
+<div id="aph" class="tab-content active"><ul><li>SBV</li><li>RCP</li></ul></div>
+<div id="inc" class="tab-content"><ul><li>Teoria do fogo</li></ul></div>
+<div id="nos" class="tab-content"><ul><li>Volta do fiel</li></ul></div>
+<div id="ord" class="tab-content"><ul><li>Marcha</li></ul></div>
+<div id="leg" class="tab-content"><ul><li>Hierarquia</li></ul></div>
+</div>
+
+<div class="card">
+<h2>🏃 Meta Física</h2>
+<p>Corrida 5km</p>
+<div class="meter"><div class="fill"></div></div>
+<p>Meta: 25 min | Atual: 31 min</p>
+</div>
+
+<div class="card">
+<h2>📅 Calendário</h2>
+<div id="calendar"></div>
+</div>
+
+<div class="card">
+<button id="notify">🔔 Ativar Notificações</button>
+</div>
+
+<script>
+function showTab(id){
+ document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+for(let i=1;i<=30;i++){
+ let d=document.createElement('div');
+ d.className='day';
+ let s=['🔴','🟡','🟢'][Math.floor(Math.random()*3)];
+ d.innerHTML=i+'<br>'+s;
+ calendar.appendChild(d);
+}
+document.getElementById('notify').onclick=async()=>{
+ let p=await Notification.requestPermission();
+ if(p==='granted') new Notification('🚒 Hora do treino de hoje!',{body:'Corrida 5km + Teoria do fogo'});
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
